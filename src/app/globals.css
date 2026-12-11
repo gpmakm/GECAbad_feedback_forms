@@ -240,7 +240,7 @@ input,select{
   background:linear-gradient(135deg,rgb(98, 190, 233),#7b2ce2);
   display:flex;
   align-items:center;
-  justify-content:center;
+  /* justify-content:center; */
   box-shadow:0 2px 8px rgba(0,0,0,0.15);
   position:sticky;
   top:0;
@@ -342,20 +342,22 @@ input,select{
 .navContainer{
   width:90%;
   max-width:1100px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
+  /* display:flex; */
+  /* align-items:center;
+  justify-content:center; */
 }
 
-.navTitle{
+#navTitle{
   
   color:white;
-  font-size:50px;
-  font-weight:600;
-  letter-spacing:0.5px;
+font-weight: bold;
+text-align: center;
 }
-@media screen and (max-width:700px) {
-  .navTitle {
-    font-size:22px;
+@media screen and (max-width:683px) {
+  #navTitle {
+    font-size:smaller;
+  }
+  body{
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
   }
 }

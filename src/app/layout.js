@@ -15,7 +15,7 @@ export default function RootLayout({ children }) {
        <nav className="navbar">
         {/* <div> <Image src={collegelogo} width={45} alt='GEC Aurangabad logo'  height={45}/> </div> */}
   <div className="navContainer">
-    <h2 className="navTitle"> Semester Feedback form</h2>
+   <span id="navTitle">Semester Feedback form</span>
   </div>
   <ul className="navLinks" style={{display:'flex', gap:8,listStyleType:'none'}}>
     <li><a href="/" style={{ color: 'white',textDecoration:'none',listStyleType:'none', margin:8 }}>Home</a></li>
