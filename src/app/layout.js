@@ -1,6 +1,9 @@
+
+
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import collegelogo from './../../public/logooobbbb.png'
+import sidebar from './../../public/hide.png'
+
 import Image from "next/image";
 export const metadata = {
   title: "Feedback form GEC Aurangabad",
@@ -8,6 +11,8 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }) {
+
+
   return (
     <html lang="en">
       
@@ -17,11 +22,17 @@ export default function RootLayout({ children }) {
   <div className="navContainer">
    <span id="navTitle">Semester Feedback form</span>
   </div>
+  {/* <ul className="navLinks" style={{display:'flex', gap:8,listStyleType:'none'}}>
+    <li><a href="/" style={{ color: 'white',textDecoration:'none',listStyleType:'none', margin:8 }}>Home</a></li>
+    <li><a href="/admin" style={{ color: 'white',textDecoration:'none',listStyleType:'none', margin:8 }}>Admin</a></li>
+    <li><a href="/logout" style={{ color: 'white',textDecoration:'none',listStyleType:'none', margin:8 }}>Logout</a></li>
+  </ul> */}
   <ul className="navLinks" style={{display:'flex', gap:8,listStyleType:'none'}}>
     <li><a href="/" style={{ color: 'white',textDecoration:'none',listStyleType:'none', margin:8 }}>Home</a></li>
     <li><a href="/admin" style={{ color: 'white',textDecoration:'none',listStyleType:'none', margin:8 }}>Admin</a></li>
     <li><a href="/logout" style={{ color: 'white',textDecoration:'none',listStyleType:'none', margin:8 }}>Logout</a></li>
      <li><a href="/registration" style={{ color: 'white',textDecoration:'none',listStyleType:'none', margin:8 }}>Registration</a></li>
+       <Image src={sidebar} id="sidebar" width={30} height={30} alt='Sidebar'  /> 
    
   </ul>
 </nav>

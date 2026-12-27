@@ -82,11 +82,18 @@ setButtonText("Logging you in...")
         }}
       >
 
-        <h2 style={{ textAlign: "center" }}>Admin Login</h2>
+        <h2 style={{ textAlign: "center" }}>Login</h2>
+
+        <select name="role" id="role">
+          <option value="none">Select role</option>
+          <option value="principal"> Principal </option>
+          <option value="hod">HOD</option>
+          <option value="faculty">Faculty</option>
+        </select>
 
         <input
           type="number"
-          placeholder="Enter reg id"
+          placeholder="Enter user id"
           value={username}
           onChange={(e) => setUsername(e.target.value)}
           required

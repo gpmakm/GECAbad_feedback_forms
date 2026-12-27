@@ -1,19 +1,53 @@
 import { NextResponse } from "next/server";
 import mongoose from "mongoose";
 
+const branch = ["CE", "ME", "EE", "ECE", "DS", "AI&ML"];
+const code = [104, 112, 103, 115, 153, 157]
+const generateId = (fName, branch) => {
+  let branchcode;
+  let uname = "";
+  let k=fName.length; 
+  switch (branch) {
+    case branch[0]:
+      branchcode = code[0]
+      break;
+    case branch[1]:
+      branchcode = code[1]
+      break;
+    case branch[2]:
+      branchcode = code[2]
+      break;
+    case branch[3]:
+      branchcode = code[3]
+      break;
+    case branch[4]:
+      branchcode = code[4]
+      break;
+    case branch[5]:
+      branchcode = code[5]
+      break;
 
-const facultySchema=new mongoose.Schema({
-  username:String,
-  regno:Number,
-  password:String
+    default:
+      break;
+  }
+  uname=k>4?fName.slice(0,4):fName.slice(0,k);
+
+  return uname+branchcode;
+
+}
+
+const facultySchema = new mongoose.Schema({
+  username: String,
+  branch: Number,
+  password: String
 })
 
-const faculty=mongoose.models.faculty || mongoose.model("faculty",facultySchema)
+const faculty = mongoose.models.faculty || mongoose.model("faculty", facultySchema)
 
-export  async function POST(request) {
+export async function POST(request) {
   try {
     const { username, regno, password } = await request.json();
-    
+
 
     if (mongoose.connection.readyState < 1) {
       await mongoose.connect(process.env.NEXT_PUBLIC_DB_URL);
@@ -21,16 +55,17 @@ export  async function POST(request) {
 
     const newFaculty = new faculty({
       username,
-      regno,
+      branch,
       password
     });
 
     await newFaculty.save();
-
+    const id=generateId(username,branch);
     return NextResponse.json(
       {
         success: true,
-        message: "Faculty registered successfully!"
+        message: "Faculty registered successfully!",
+        userId: id
       },
       { status: 200 }
     );

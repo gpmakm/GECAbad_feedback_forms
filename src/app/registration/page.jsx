@@ -5,7 +5,7 @@ import React, { useState } from "react";
 const Page = () => {
   const [formData, setFormData] = useState({
     fname: "",
-    regno: "",
+    branch: "",
     password: "",
     confirmPassword: "",
   });
@@ -79,8 +79,8 @@ setFormData({
         <input
           type="text"
           name="regno"
-          placeholder="Registration Number"
-          value={formData.regno}
+          placeholder="branch e.g ME,DS,AI&ML"
+          value={formData.branch}
           onChange={handleChange}
           className="faculty-reg-input faculty-reg-regno"
           required
