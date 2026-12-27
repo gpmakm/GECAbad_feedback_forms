@@ -4,7 +4,7 @@ import React, { useState } from "react";
 
 const Page = () => {
   const [formData, setFormData] = useState({
-    fname: "",
+    username: "",
     branch: "",
     password: "",
     confirmPassword: "",
@@ -41,7 +41,7 @@ const Page = () => {
     })      .then((response) => response.json())
       .then((data) => {
         console.log(loading);
-        alert(data.message)
+        alert(data.message + data.userId)
 
       })
       .catch((error) => {
@@ -49,8 +49,8 @@ const Page = () => {
       });
       
 setFormData({
-  fname: "",
-    regno: "",
+  username: "",
+    branch: "",
     password: "",
     confirmPassword: ""
 })
@@ -68,17 +68,17 @@ setFormData({
 
         <input
           type="text"
-          name="fname"
+          name="username"
           placeholder=" Name"
-          value={formData.fname}
+          value={formData.username}
           onChange={handleChange}
-          className="faculty-reg-input faculty-reg-fname"
+          className="faculty-reg-input faculty-reg-username"
           required
         />
 
         <input
           type="text"
-          name="regno"
+          name="branch"
           placeholder="branch e.g ME,DS,AI&ML"
           value={formData.branch}
           onChange={handleChange}

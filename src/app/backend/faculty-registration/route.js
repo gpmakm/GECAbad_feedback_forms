@@ -1,29 +1,29 @@
 import { NextResponse } from "next/server";
 import mongoose from "mongoose";
 
-const branch = ["CE", "ME", "EE", "ECE", "DS", "AI&ML"];
-const code = [104, 112, 103, 115, 153, 157]
+const branches = ["CE", "ME", "EE", "ECE", "DS", "AI&ML"];
+const code = ["104", "112", "103", "115", "153", "157"]
 const generateId = (fName, branch) => {
   let branchcode;
   let uname = "";
   let k=fName.length; 
   switch (branch) {
-    case branch[0]:
+    case branches[0]:
       branchcode = code[0]
       break;
-    case branch[1]:
+    case branches[1]:
       branchcode = code[1]
       break;
-    case branch[2]:
+    case branches[2]:
       branchcode = code[2]
       break;
-    case branch[3]:
+    case branches[3]:
       branchcode = code[3]
       break;
-    case branch[4]:
+    case branches[4]:
       branchcode = code[4]
       break;
-    case branch[5]:
+    case branches[5]:
       branchcode = code[5]
       break;
 
@@ -46,10 +46,10 @@ const faculty = mongoose.models.faculty || mongoose.model("faculty", facultySche
 
 export async function POST(request) {
   try {
-    const { username, regno, password } = await request.json();
+    const { username, branch, password } = await request.json();
 
 
-    if (mongoose.connection.readyState < 1) {
+   if (mongoose.connection.readyState < 1) {
       await mongoose.connect(process.env.NEXT_PUBLIC_DB_URL);
     }
 
@@ -60,6 +60,8 @@ export async function POST(request) {
     });
 
     await newFaculty.save();
+   
+   
     const id=generateId(username,branch);
     return NextResponse.json(
       {
